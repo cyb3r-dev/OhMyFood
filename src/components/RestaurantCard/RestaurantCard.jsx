@@ -1,15 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
 const RestaurantCard = ({ restaurant }) => {
     const [isLiked, setIsLiked] = useState(false);
-    const { 
+    const {
         name = '',
         location = '',
         image = '',
         isNew = false,
-        link = '#'
+        slug = ''
     } = restaurant || {};
 
     const handleHeartClick = (e) => {
@@ -20,7 +21,7 @@ const RestaurantCard = ({ restaurant }) => {
 
     return (
         <article className="restaurant-card">
-            <a href={link} className="restaurant-card__link">
+            <Link href={`/restaurant/${slug}`} className="restaurant-card__link">
                 <div className="restaurant-card__image">
                     <img src={image} alt={name} />
                     {isNew && (
@@ -29,13 +30,13 @@ const RestaurantCard = ({ restaurant }) => {
                         </div>
                     )}
                 </div>
-                
+
                 <div className="restaurant-card__content">
                     <div className="restaurant-card__info">
                         <h3 className="restaurant-card__title">{name}</h3>
                         <p className="restaurant-card__location">{location}</p>
                     </div>
-                    
+
                     <button
                         className={`restaurant-card__heart ${isLiked ? 'liked' : ''}`}
                         onClick={handleHeartClick}
@@ -57,7 +58,7 @@ const RestaurantCard = ({ restaurant }) => {
                         </svg>
                     </button>
                 </div>
-            </a>
+            </Link>
         </article>
     );
 };
