@@ -323,4 +323,122 @@
     flex: 1;
     margin: 0 1rem;
   }
-} 
+}
+
+/* my css */
+
+.restaurants-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.restaurants-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.restaurant-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.restaurant-card__link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.restaurant-card__image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.restaurant-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restaurant-card__badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #99E2D0;
+  color: #1b6150;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.restaurant-card__content {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.restaurant-card__info {
+  flex: 1;
+}
+
+.restaurant-card__title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin: 0 0 0.25rem 0;
+  color: #333;
+}
+
+.restaurant-card__location {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0;
+}
+
+.restaurant-card__heart {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-left: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.restaurant-card__heart:hover {
+  transform: scale(1.1);
+}
+
+.restaurant-card__heart svg {
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s ease;
+}
+
+.restaurant-card__heart:not(.liked) svg {
+  fill: none;
+  stroke: #666;
+}
+
+.restaurant-card__heart.liked svg {
+  stroke: transparent;
+  filter: drop-shadow(0 2px 4px rgba(147, 86, 220, 0.3));
+}
+
+@media (max-width: 768px) {
+  .restaurants-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}

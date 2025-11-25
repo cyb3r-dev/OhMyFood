@@ -1,8 +1,8 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import Steps from "@/components/Steps/Steps";
-
-
+import RestaurantCard from "@/components/RestaurantCard/RestaurantCard";
+import RestaurantList from "@/components/RestaurantList/RestaurantList";
 
 export default function Home() {
   return (
@@ -24,9 +24,8 @@ export default function Home() {
 
       <section className={styles.restaurants}>
         <div className={styles.restaurantsContent}>
-          <h2>Restaurants</h2>
           <div className={styles.restaurantGrid}>
-            
+            <RestaurantList/>
           </div>
         </div>
       </section>
